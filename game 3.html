@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sunny Storm Quiz</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Verdana", sans-serif;
+    background: radial-gradient(circle at top, #000014, #000000);
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* خلفية نجوم متحركة */
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+   background: url("hubble-m.png") no-repeat center center;
+
+    background-size: cover;
+    filter: brightness(0.5);
+    z-index: -2;
+  }
+  @keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: -5000px 5000px; }
+  }
+
+  .container {
+    background: rgba(10,10,30,0.85);
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 0 50px #00ffff;
+    max-width: 1000px;
+  }
+
+  .question {
+    font-size: 1.7rem;
+    margin-bottom: 25px;
+    text-shadow: 0 0 8px #00ffff;
+  }
+
+  .choices button {
+    display: block;
+    margin: 12px auto;
+    padding: 14px 28px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff00ff, #00ffff);
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #ff00ff;
+  }
+
+  .choices button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00ffff;
+  }
+
+  .feedback {
+    margin-top: 25px;
+    font-size: 1.4rem;
+    min-height: 1.6em;
+    text-shadow: 0 0 5px #ff00ff;
+  }
+
+  /* شخصية فضائية / مركبة */
+  .character {
+    position: absolute;
+    width: 160px;
+    bottom: 90px;
+    left: 60px;
+    animation: floaty 4s ease-in-out infinite;
+    z-index: 5;
+  }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  /* بالون الكلام */
+  .speech {
+    position: absolute;
+    background: rgba(255,255,255,0.05);
+    color: #0ff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 2px solid #0ff;
+    font-weight: bold;
+    display: none;
+    z-index: 6;
+    white-space: nowrap;
+    text-shadow: 0 0 5px #0ff;
+  }
+
+  .speech::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 25px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: rgba(0,255,255,0.05) transparent transparent transparent;
+  }
+
+  /* زر نهاية اللعبة */
+  .end-btn {
+    margin-top: 25px;
+    padding: 16px 32px;
+    font-size: 1.3rem;
+    border-radius: 25px;
+    border: none;
+    background: #ff4500;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff4500;
+  }
+  .end-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #ff6347;
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<div class="container">
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<img src="Layer 4.png" class="character" id="character">
+<div class="speech" id="speech">🌟 Well done!</div>
+
+<script>
+const questions = [
+  { q:"Why do astronauts need extra shielding during Sunny’s storms?", choices:["To stay warm","To protect from dangerous solar radiation","To see Auroras","To speed up their spacecraft"], answer:1 },
+  { q:"What is the main reason Earth keeps an eye on Sunny all the time?", choices:["To enjoy the light shows","To predict storms and protect people and technology","To measure the Sun’s temperature","To track satellites only"], answer:1 },
+  { q:"How do pilots and airlines respond when Sunny’s storms are strong?", choices:["Fly faster to escape the storm","Reroute flights away from Polar Regions","Land immediately","Fly higher to avoid radiation"], answer:1 },
+  { q:"Which group is responsible for making emergency plans and strategies for Sunny’s impact?", choices:["CLEAR","SPARTA","SWORD","NASA"], answer:2 },
+  { q:"How do Sunny’s storms affect emergency services like hospitals and rescue teams?", choices:["They improve their radio signals","They may have trouble using radios due to signal interference","They get more power from grids","They are unaffected"], answer:1 },
+  { q:"How far does Sunny travel from the Sun to Earth?", choices:["About 150,000 km","About 150 million km","About 300,000 km","About 1 billion km"], answer:1 },
+  { q:"Which colors are commonly seen in Auroras caused by Sunny?", choices:["Blue, yellow, and orange","Green, purple, and pink","Red, black, and white","Only green"], answer:1 },
+  { q:"How do Space Weather Forecast Centers help humans prepare for Sunny?", choices:["By sending alerts to pilots, power companies, and astronauts","By blocking the storms","By making Auroras brighter","By slowing down Sunny"], answer:0 },
+  { q:"Why is Sunny not considered “all bad”?", choices:["He makes satellites work faster","He creates beautiful Auroras and teaches scientists to prepare","He stops blackouts completely","He increases Earth’s gravity"], answer:1 },
+  { q:"Which systems on Earth are most likely to be affected by Sunny’s storms?", choices:["Satellites, internet, GPS, power grids, and aviation","Oceans only","Mountains and rivers","Trees and plants only"], answer:0 }
+];
+
+let current = 0;
+const speech = document.getElementById("speech");
+const character = document.getElementById("character");
+const cheers = [
+  "🚀 Excellent!",
+  "🌟 Great job!",
+  "✨ Stellar answer!",
+  "🪐 You're a star!",
+  "🌌 Fantastic!",
+  "💫 Out of this world!",
+  "🌠 Brilliant work!",
+  "🌍 Planet hero!",
+  "🔥 Amazing!",
+  "🚀 Mission complete!"
+];
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").textContent = q.q;
+  const choicesDiv = document.getElementById("choices");
+  choicesDiv.innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+
+  q.choices.forEach((choice,i)=>{
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = ()=> checkAnswer(i);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(i){
+  const q = questions[current];
+  const feedback = document.getElementById("feedback");
+  if(i === q.answer){
+    feedback.textContent = "✅ Correct answer! Well done, space explorer! 🚀✨";
+    showSpeech();
+  }else{
+    feedback.textContent = "❌ Wrong answer! The correct answer is: " + q.choices[q.answer];
+  }
+
+  setTimeout(()=>{
+    current++;
+    if(current<questions.length){
+      loadQuestion();
+      moveCharacter();
+    }else{
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = `
+        <h2>🎉 The game has ended! Great journey, space explorer! ✨</h2>
+        <button class="end-btn" id="goToPhases">Go to Phases</button>
+      `;
+      document.getElementById("goToPhases").onclick = ()=> window.location.href="index.html";
+    }
+  }, 2000);
+}
+
+function showSpeech(){
+  speech.textContent = cheers[Math.floor(Math.random()*cheers.length)];
+  speech.style.display = "block";
+  const rect = character.getBoundingClientRect();
+  speech.style.left = (rect.left + 40) + "px";
+  speech.style.top = (rect.top - 50) + "px";
+  setTimeout(()=>{speech.style.display="none";},2000);
+}
+
+function moveCharacter(){
+  const x = Math.random()*(window.innerWidth-160);
+  const y = Math.random()*(window.innerHeight-250)+50;
+  character.style.left = x+"px";
+  character.style.top = y+"px";
+  speech.style.left = (x+40)+"px";
+  speech.style.top = (y-50)+"px";
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

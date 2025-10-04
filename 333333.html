@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> يا رب اخر تعديل </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: #fff;
+      color: #000;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 1000px;
+      min-height: 100px;
+      padding: 30px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      animation: fade 1s;
+      background-size: cover;
+      margin: 20px auto;
+      background-position: center;
+      color: white;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .slide .text,
+    .slide img,
+    .slide video {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide img, .slide video {
+      max-width: 40%;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .slide .text {
+      max-width: 45%;
+      line-height: 1.8;
+      font-size: 1.2rem;
+    }
+
+    .character-wrapper {
+      position: fixed;
+      bottom: 40px;
+      left: 50px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .character {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s linear;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .slide .sound-btn {
+      position: absolute; 
+      bottom: 20px;       
+      right: 20px;        
+      z-index: 3;        
+      margin: 0;         
+      padding: 8px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #4d5c77;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .sound-btn:hover {
+      background: #222;
+    }
+
+    .start-btn {
+      margin: 30px auto;
+      padding: 15px 25px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      background: #3254cd;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+      position: relative;
+    }
+    .start-btn:hover {
+      background: #4b6383;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Slide 1 -->
+    <div class="slide" style="background-image: url('bac1.jpg');">
+      <div class="text">
+        <h2> Magnetic field impact </h2>
+        <ul>
+          <li> Finally reaching Earth and her strong shield the magnetic field.</li>
+          <li> It dissipate most of the harmful impact of space weather, and keep humans safe from any physical harm.</li>
+          <li> Sunny and his siblings can still be very disturbing to Earth.</li>
+          
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+        <img src="s1 p3.jfif" width="300px" >
+    
+        <button class="sound-btn" onclick="toggleSound(0, this)">🔊 Play sound</button>
+      <audio id="slideSound0" src="WhatsApp Audio s1 p3.ogg"></audio>
+        
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" style="background-image: url('back2.jpg');">
+      <img src="s2 p3.jpg" width="300px"  >
+      <div style="width: 100px;"></div>
+      <div class="text">
+        <h2> Impacts of Solar Storms on Daily Life</h2>
+        <ul>
+          <li> Sunny affects communications and cause blackouts and power outages.</li>
+           
+          <li>He disturbs satellites and airplanes communications. </li>
+          <li> He affects farmers, pilots, Emergency servants and power grid companies.</li>
+          
+        </ul>
+      </div>
+       <div style="width: 100px;"></div>
+      <button class="sound-btn" onclick="toggleSound(1, this)">🔊 Play Sound</button>
+      <audio id="slideSound1" src="WhatsApp Audio s2 p3.ogg"></audio>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" style="background-image: url('back3.jpg');">
+       
+      
+      <img src="s3 p3.jpg" width="300px">
+      <div class="text">
+        <h2> Effects of Solar Particles on Satellites and Astronauts</h2>
+        <ul>
+          <li> Cammy affects power grids and can heat up the Earth's upper atmosphere and that increase drag and friction on satellites.</li>
+          
+           
+          <li>Partie is more intense, he pierces deep into satellite hardware and damage them. </li>
+          <li> He also passes through human tissues that's why astronauts need extra protection from his radiation.</li>
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+        
+      <button class="sound-btn" onclick="toggleSound(2, this)">🔊 Play Sound</button>
+      <audio id="slideSound2" src="WhatsApp Audio s3 p3.ogg"></audio>
+    </div>
+    </div>
+
+    <!-- Slide 4-->
+    <div class="slide" style="background-image: url('back\ 4.jpg');">
+      <div class="text">
+        <h2> Auroras: Nature’s Spectacular Light Show</h2>
+        <ul>
+          <li> We still can create something beautiful out of this mess.</li>
+          <li>Auroras happens when cammy collides his particles with the Earth's magnetic field. </li>
+          <li>  They are beautiful in every color and all humans love them from photographers, painters, Explorers to small kids at homes.</li>
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+        <img src="s4 p3.jpg" width="250px">
+      <button class="sound-btn" onclick="toggleSound(3, this)">🔊 Play Sound</button>
+      <audio id="slideSound3" src="sound s 4 p3.ogg"></audio>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" style="background-image: url('s5p3.jpg');">
+      <div class="text">
+        <h2> Monitoring Space Weather</h2>
+        <ul>
+          <li> Protects astronauts and space instruments from solar eruptions and energetic particles.</li>
+          <li> Monitors communication, navigation, and timing systems.</li>
+          <li>Predicts space weather impacts on satellites, airlines, and orbital operations. </li>
+           
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+       <img src="s5 p3.jpg" width="250px">
+      <button class="sound-btn" onclick="toggleSound(4, this)">🔊 Play sound</button>
+      <audio id="slideSound4" src="sound s 5 p3.ogg"></audio>
+    </div>
+
+    <div style="display: flex; gap: 500px; justify-content: center; margin: 30px 0;">
+      <button class="start-btn" onclick="window.location.href='index.html'">
+        ⬅ Back to Phase
+      </button>
+      <button class="start-btn" onclick="window.location.href='game 3.html'">
+        Start game
+      </button>
+    </div>
+
+    <!-- شخصية -->
+    <div class="character-wrapper">
+      <img src="sony.png" class="character" id="character">
+    </div>
+
+  </div>
+
+  <script>
+    // حركة الشخصية مع السكرول
+    const character = document.getElementById('character');
+    window.addEventListener('scroll', () => {
+      let scrollPos = window.scrollY;
+      let moveX = (scrollPos % window.innerWidth) / 5;
+      let scale = 1 + (scrollPos % 800) / 2000;
+      character.style.transform = `translateX(${moveX}px) scale(${scale})`;
+    });
+
+    // الأصوات لكل سلايد
+    let slideSounds = [
+      document.getElementById('slideSound0'),
+      document.getElementById('slideSound1'),
+      document.getElementById('slideSound2'),
+      document.getElementById('slideSound3'),
+      document.getElementById('slideSound4')
+    ];
+
+    let playingState = [false, false, false, false, false];
+
+    function toggleSound(index, btn) {
+      // إيقاف أي صوت آخر
+      slideSounds.forEach((sound, i) => {
+        if(i !== index && playingState[i]){
+          sound.pause();
+          sound.currentTime = 0;
+          document.querySelectorAll('.sound-btn')[i].textContent = "🔊 Play Sound";
+          playingState[i] = false;
+        }
+      });
+
+      // تشغيل/إيقاف الصوت الحالي
+      if(playingState[index]){
+        slideSounds[index].pause();
+        slideSounds[index].currentTime = 0;
+        btn.textContent = "🔊 Play Sound";
+        playingState[index] = false;
+      } else {
+        slideSounds[index].play();
+        btn.textContent = "🔇 Mute";
+        playingState[index] = true;
+      }
+
+      // إيقاف كل الفيديوهات عند تشغيل صوت
+      stopAllVideos();
+    }
+
+    // كل الفيديوهات
+    let slideVideos = document.querySelectorAll('.slide video');
+
+    function stopAllVideos() {
+      slideVideos.forEach(video => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+
+    // عند الضغط على أي فيديو يتم إيقاف باقي الفيديوهات
+    slideVideos.forEach(video => {
+      video.addEventListener('play', () => {
+        slideVideos.forEach(v => {
+          if(v !== video){
+            v.pause();
+            v.currentTime = 0;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

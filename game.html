@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لعبة المناخ للأطفال</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      color: white;
+      background: radial-gradient(ellipse at center, #020111 0%, #000 100%);
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    /* خلفية نجوم */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent url("https://th.bing.com/th/id/R.4d2bb2e834de14a9d95a283c817a3fd8?rik=%2b07rSCQLnWZxpw&pid=ImgRaw&r=0") repeat;
+      animation: moveStars 60s linear infinite;
+      z-index: -2;
+    }
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 5000px; }
+    }
+    
+    /* صندوق اللعبة */
+    .container {
+      max-width:1200px;
+      padding: 20px;
+      background: rgba(0,0,30,0.6);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      z-index: 2;
+    }
+    .question {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .choices button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #1e90ff;
+      color: white;
+      transition: 0.3s;
+    }
+    .choices button:hover {
+      background: #4682b4;
+    }
+    .feedback {
+      margin-top: 20px;
+      font-size: 1.3rem;
+    }
+
+    /* --- احتفال فضائي --- */
+    .celebration {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.9;
+      animation: explode 1.5s ease-out forwards;
+    }
+    @keyframes explode {
+      from { transform: scale(0.2) translate(0,0); opacity: 1; }
+      to { transform: scale(1) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+    /* --- الشخصية الفضائية --- */
+    .character {
+      position: absolute;
+      width:150px;
+      bottom: 100px;
+      left: 50px;
+      animation: floaty 3s ease-in-out infinite;
+      z-index: 5;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* بالون الكلام */
+    .speech {
+      position: absolute;
+      background: rgba(0, 255, 255, 0.15);
+      color: #0ff;
+      padding: 10px 15px;
+      border-radius: 15px;
+      border: 2px solid #0ff;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+      z-index: 6;
+      white-space: nowrap;
+    }
+
+    /* مثلث صغير للبالون */
+    .speech::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      border-width: 10px;
+      border-style: solid;
+      border-color: rgba(0,255,255,0.15) transparent transparent transparent;
+    }
+  </style>
+</head>
+<body>
+ <div class="stars"></div>
+  <div class="container">
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- شخصية فضائية -->
+  <img src="sony.png" class="character" id="character">
+  <div class="speech" id="speech">🚀 يلا بينا!</div>
+
+  <div class="celebration" id="celebration"></div>
+
+  <script>
+    const questions = [
+      { q: " How are flare types A through M subdivided?", choices: ["By letters only", "By numbers 1–9, with 9 being the strongest", "By speed", "By color"], answer: 1 },
+      { q: " How long does it take Sunny to reach Earth?", choices: ["8 hours", "8 minutes", "8 days", "8 seconds"], answer: 1 },
+      { q: " Who is Sunny’s brother “Cammy”?", choices: ["Solar wind", "Coronal Mass Ejection (CME)", "Tiny solar particles", "Gamma rays"], answer: 1 },
+      { q: "How fast does Sunny travel?", choices: ["At the speed of sound", "At the speed of light", "At the speed of a coronal mass ejection", "At the speed of wind"], answer: 1 },
+      { q: "Which of Sunny’s siblings is slow and steady?", choices: ["Cammy", "Partie", "Wendy", "X-ray"], answer: 2 },
+      { q: "What types of solar flares does Sunny have?", choices: ["Small, Medium, Large", "A, B, C, M, X", "Alpha, Beta, Gamma", "1, 2, 3"], answer: 1 },
+      { q: "Which solar flare type is the strongest?", choices: ["A", "C", "M", "X"], answer: 3 },
+      { q: "What does Cammy consist of?", choices: ["Electrons and protons", "Charged gas (plasma)", "Light waves", "Magnetic fields"], answer: 1 },
+      { q: "How long does it take Sunny’s little brother “Partie” to reach Earth?", choices: ["20–30 minutes", "8 minutes", "2–3 hours", "2–3 days"], answer: 0 },
+      { q: "During the solar cycle, how often does the Sun go from minimum to maximum activity?", choices: ["Every 5 years", "Every 11 years", "Every 22 years", "Every year"], answer: 1 }
+    ];
+
+    let current = 0;
+
+    const speech = document.getElementById("speech");
+    const character = document.getElementById("character");
+    const cheers = [
+      "🚀 Well done, space hero!",
+      "🌟 Amazing job!",
+      "✨ Stellar answer!",
+      "🌍 You're the planet saver!",
+      "🔥 Excellent!",
+      "🌌 Fantastic work, astronaut!",
+      "🪐 Brilliant! Keep exploring!",
+      "💫 Out of this world answer!",
+      "🌠 You're shining like a star!",
+      "🚀 Mission accomplished, space explorer!"
+    ];
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById("question").textContent = q.q;
+      const choicesDiv = document.getElementById("choices");
+      choicesDiv.innerHTML = "";
+      document.getElementById("feedback").textContent = "";
+
+      q.choices.forEach((choice, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = () => checkAnswer(i);
+        choicesDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(i) {
+      const q = questions[current];
+      const feedback = document.getElementById("feedback");
+
+      if (i === q.answer) {
+        feedback.textContent = "✅ Correct answer! Well done, space explorer! 🚀✨";
+        celebrate();
+        showSpeech();
+      } else {
+        feedback.textContent = "❌ Wrong answer! The correct answer is: " + q.choices[q.answer];
+      }
+
+      setTimeout(() => {
+        current++;
+        if (current < questions.length) {
+          loadQuestion();
+          moveCharacter();
+        } else {
+          const quizDiv = document.getElementById("quiz");
+          quizDiv.innerHTML = `
+            <h2>The game has ended! Great journey, space explorer! ✨</h2>
+            <button id="goToPhases" style="
+              margin-top: 20px;
+              padding: 12px 25px;
+              font-size: 1.2rem;
+              border-radius: 15px;
+              border: none;
+              background: #1e90ff;
+              color: white;
+              cursor: pointer;
+              transition: 0.3s;
+            ">Go to Phases</button>
+          `;
+
+          document.getElementById("goToPhases").onclick = () => {
+            window.location.href = "index.html"; 
+          };
+        }
+      }, 2500);
+    }
+
+    function celebrate() {
+      const celebration = document.getElementById("celebration");
+      for (let i = 0; i < 25; i++) {
+        const part = document.createElement("div");
+        part.className = "particle";
+
+        if (Math.random() > 0.5) {
+          part.style.width = part.style.height = "12px";
+          part.style.background = "white";
+          part.style.boxShadow = "0 0 10px yellow";
+        } else {
+          part.style.width = part.style.height = "20px";
+          part.style.background = ["#ff5733","#1e90ff","#32cd32","#ffcc00"][Math.floor(Math.random()*4)];
+        }
+
+        part.style.left = window.innerWidth/2 + "px";
+        part.style.top = window.innerHeight/2 + "px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 100 + Math.random() * 150;
+        const x = Math.cos(angle) * distance + "px";
+        const y = Math.sin(angle) * distance + "px";
+        part.style.setProperty("--x", x);
+        part.style.setProperty("--y", y);
+
+        celebration.appendChild(part);
+        setTimeout(() => part.remove(), 2000);
+      }
+    }
+
+    function showSpeech() {
+      speech.textContent = cheers[Math.floor(Math.random() * cheers.length)];
+      speech.style.display = "block";
+
+      const rect = character.getBoundingClientRect();
+      speech.style.left = (rect.left + 40) + "px";
+      speech.style.top = (rect.top - 50) + "px";
+
+      setTimeout(() => { speech.style.display = "none"; }, 2000);
+    }
+
+    function moveCharacter() {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 250) + 50;
+      character.style.left = x + "px";
+      character.style.top = y + "px";
+
+      speech.style.left = (x + 40) + "px";
+      speech.style.top = (y - 50) + "px";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> phase 2 </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: #dad7d7;
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 1000px;
+      min-height: 120px;
+      padding: 30px;
+      position: relative;
+      border-radius: 25px;
+      overflow: hidden;
+      animation: fade 1s;
+      background-size: cover;
+      margin: 25px auto;
+      background-position: center;
+      color: white;
+      border: 3px solid rgba(255,255,255,0.2);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+
+    .slide:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba(255,255,255,0.7);
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+    }
+
+    .slide .text,
+    .slide img,
+    .slide video {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide img, .slide video {
+      max-width: 40%;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .slide .text {
+      max-width: 45%;
+      line-height: 1.8;
+      font-size: 1.2rem;
+      padding: 10px 15px;
+      border-radius: 15px;
+    }
+
+    /* ألوان مختلفة لكل slide */
+    .slide-1 .text { background-color: rgba(0,0,50,0.4); }
+    .slide-2 .text { background-color: rgba(50,0,0,0.4); }
+    .slide-3 .text { background-color: rgba(0,50,0,0.4); }
+    .slide-4 .text { background-color: rgba(50,50,0,0.4); }
+    .slide-5 .text { background-color: rgba(50,0,50,0.4); }
+
+    .character-wrapper {
+      position: fixed;
+      bottom: 40px;
+      left: 50px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .character {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s linear;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0) rotate(-2deg); }
+      50%  { transform: translateY(-25px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(-2deg); }
+    }
+
+    .slide .sound-btn {
+      position: absolute; 
+      bottom: 20px;       
+      right: 20px;        
+      z-index: 3;        
+      margin: 0;         
+      padding: 8px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #ff6f61;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .slide .sound-btn:hover {
+      background: #e63b2f;
+    }
+
+    .start-btn {
+      margin: 30px auto;
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      background: #3254cd;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+      position: relative;
+    }
+    .start-btn:hover {
+      background: #4b6383;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Slide 1 -->
+    <div class="slide slide-1" style="background-image: url('stars.jpg');">
+      <div class="text">
+        <h2>Space Weather: Sun-driven phenomena(flarea, CMEs, solar wind, particles) that affect Earth.</h2>
+        
+      </div>
+      <div style="width: 100px;"></div>
+     <img src="s1p2.jpeg" alt="أشجار">
+      <button class="sound-btn" onclick="toggleSound(0, this)">🔊 Play Sound</button>
+      <audio id="slideSound1" src="WhatsApp Audio  s1 p2.ogg"></audio>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide slide-2" style="background-image: url('stars.jpg');">
+      <img src="s2p2.jpeg" alt="أشجار">
+      <div style="width: 100px;"></div>
+      <div class="text">
+        <h2>Sunny! Silence in the sky (radio down)</h2>
+        
+      </div>
+      <button class="sound-btn" onclick="toggleSound(1, this)">🔊 Play Sound</button>
+      <audio id="slideSound2" src="WhatsApp Audio s4 p 2.ogg"></audio>
+    </div>
+    <!-- Slide 3 -->
+    <div class="slide slide-2" style="background-image: url('stars.jpg');">
+      <img src="s3p3.jpeg" alt="أشجار">
+      <div style="width: 100px;"></div>
+      <div class="text">
+        <h2>Parties! Chaos in orbit(satellites glitch)</h2>
+        </div>
+      <button class="sound-btn" onclick="toggleSound(2, this)">🔊 Play Sound</button>
+      <audio id="slideSound3" src="WhatsApp Audio s5 p2.ogg"></audio>
+    </div>
+     <!-- Slide 4-->
+<div class="slide slide-2" style="background-image: url('stars.jpg');">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 40px; text-align: center;">
+   
+    <img src="s4 p2.jpeg" alt="صورة شمال" style="width: 250px; border-radius: 10px;">
+
+    
+    <div class="text" style="max-width: 400px;">
+      <h2>Wendy! Always around, slowly wearing things down.</h2>
+    </div>
+
+    
+    <img src="s4 2p2.jpeg" alt="صورة يمين" style="width: 250px; border-radius: 10px;">
+  </div>
+
+  <button class="sound-btn" onclick="toggleSound(3, this)" style="margin-top: 20px;">🔊 Play Sound</button>
+  <audio id="slideSound4" src="WhatsApp Audio s6 p2.ogg"></audio>
+</div>
+
+
+    
+<!-- Slide 5-->
+<div class="slide slide-2" style="background-image: url('stars.jpg');">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 40px; text-align: center;">
+    
+    <img src="s5 p2.jpeg" alt="صورة شمال" style="width: 250px; border-radius: 10px;">
+
+   
+    <div class="text" style="max-width: 400px;">
+      <h2>Cammie! Darkness on Earth (power grids fail)</h2>
+    </div>
+
+   
+    <img src="s51 p2.jpeg" alt="صورة يمين" style="width: 250px; border-radius: 10px;">
+  </div>
+
+  <button class="sound-btn" onclick="toggleSound(4, this)" style="margin-top: 20px;">🔊 Play Sound</button>
+  <audio id="slideSound5" src="WhatsApp Audio s7 p2.ogg"></audio>
+</div>
+
+    
+<!-- Slide 6-->
+<div class="slide slide-2" style="background-image: url('stars.jpg');">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 40px; text-align: center;">
+   
+    <img src="s6 p2.jpeg" alt="صورة شمال" style="width: 250px; border-radius: 10px;">
+
+  
+    <div class="text" style="max-width: 400px;">
+      <h2>Space Weather.A chain reaction from Sun disrupts tech and lights up the skies</h2>
+    </div>
+
+    
+    <img src="s61 p2.jpeg" alt="صورة يمين" style="width: 250px; border-radius: 10px;">
+  </div>
+
+  <button class="sound-btn" onclick="toggleSound(5, this)" style="margin-top: 20px;">🔊 Play Sound</button>
+  <audio id="slideSound6" src="WhatsApp Audio s8 p2.ogg"></audio>
+</div>
+
+
+    
+
+    <div style="display: flex; gap: 500px; justify-content: center; margin: 30px 0;">
+      <button class="start-btn" onclick="window.location.href='index.html'">
+        ⬅ Back to Phase
+      </button>
+      <button class="start-btn" onclick="window.location.href='game 2.html'">
+        Start game
+      </button>
+    </div>
+
+    <div class="character-wrapper">
+      <img src="sony.png" class="character" id="character">
+    </div>
+
+  </div>
+
+  <script>
+    // حركة الشخصية مع السكرول
+    const character = document.getElementById('character');
+    window.addEventListener('scroll', () => {
+      let scrollPos = window.scrollY;
+      let moveX = (scrollPos % window.innerWidth) / 5;
+      let scale = 1 + (scrollPos % 800) / 2000;
+      character.style.transform = `translateX(${moveX}px) scale(${scale})`;
+    });
+
+    // الأصوات لكل سلايد
+    let slideSounds = [
+      document.getElementById('slideSound1'),
+      document.getElementById('slideSound2'),
+      document.getElementById('slideSound3'),
+      document.getElementById('slideSound4'),
+      document.getElementById('slideSound5'),
+      document.getElementById('slideSound6')
+    ];
+
+    let playingState = [false, false, false, false, false, false];
+
+    function toggleSound(index, btn) {
+      slideSounds.forEach((sound, i) => {
+        if(i !== index && playingState[i]){
+          sound.pause();
+          sound.currentTime = 0;
+          document.querySelectorAll('.sound-btn')[i].textContent = "🔊 Play Sound";
+          playingState[i] = false;
+        }
+      });
+
+      if(playingState[index]){
+        slideSounds[index].pause();
+        slideSounds[index].currentTime = 0;
+        btn.textContent = "🔊 Play Sound";
+        playingState[index] = false;
+      } else {
+        slideSounds[index].play();
+        btn.textContent = "🔇 Mute";
+        playingState[index] = true;
+      }
+
+      stopAllVideos();
+    }
+
+    let slideVideos = document.querySelectorAll('.slide video');
+
+    function stopAllVideos() {
+      slideVideos.forEach(video => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+
+    slideVideos.forEach(video => {
+      video.addEventListener('play', () => {
+        slideVideos.forEach(v => {
+          if(v !== video){
+            v.pause();
+            v.currentTime = 0;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

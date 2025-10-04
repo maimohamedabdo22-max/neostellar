@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSteller</title>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: url("space-bg.jpg") no-repeat center center/cover; /* خلفية فضاء */
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .phases {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 80px;
+    }
+    .phase-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+    }
+    .phase-row.left {
+      justify-content: flex-start;
+      padding-left: 100px;
+    }
+    .phase-row.right {
+      justify-content: flex-end;
+      padding-right: 100px;
+    }
+    .circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+      transition: transform 0.3s;
+    }
+    .circle:hover {
+      transform: scale(1.1);
+    }
+
+    /* ألوان لكل دايرة */
+    #phase1 { background: radial-gradient(circle, #ff8c00, #ff4500); }
+    #game1  { background: radial-gradient(circle, #1e90ff, #0000cd); }
+    #phase2 { background: radial-gradient(circle, #32cd32, #006400); }
+    #game2  { background: radial-gradient(circle, #ff69b4, #c71585); }
+    #phase3 { background: radial-gradient(circle, #ffd700, #b8860b); }
+    #game3  { background: radial-gradient(circle, #00ced1, #008b8b); }
+
+    .arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .arrow-line {
+      width: 2px;
+      height: 20px;
+      background: white;
+    }
+    .arrow-head {
+      font-size: 20px;
+      color: white;
+    }
+    .sunny {
+      position: absolute;
+      top: 150px;
+      left: 50px;
+      width: 120px;
+      transition: all 1s ease;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="site-name">CosmoKids</span>
+    </div>
+    <div class="nav-right">
+      <span class="tagline">Learn and play with us</span>
+    </div>
+  </nav>
+
+  <img src="earth.png" alt="Earth" class="earth">
+  <img src="sony.png" alt="Sunny" class="sunny" id="sunny">
+  <audio id="sunny-voice" src="sunny.opus" preload="auto"></audio>
+  <audio id="sunny-move-sound" src="move.wav" preload="auto"></audio>
+  <button id="talkBtn">Click on me</button>
+
+  <div class="phases">
+    <div class="phase-row left">
+      <a href="مراجعه.html" class="circle" id="phase1">Phase 1</a>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head">⬇</div></div>
+    <div class="phase-row right">
+      <a href="game.html" class="circle" id="game1">Game 1</a>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head">⬇</div></div>
+    <div class="phase-row left">
+      <a href="slides.html" class="circle" id="phase2">Phase 2</a>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head">⬇</div></div>
+    <div class="phase-row right">
+      <a href="game 2.html" class="circle" id="game2">Game 2</a>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head">⬇</div></div>
+    <div class="phase-row left">
+      <a href="333333.html" class="circle" id="phase3">Phase 3</a>
+    </div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head">⬇</div></div>
+    <div class="phase-row right">
+      <a href="game 3.html" class="circle" id="game3">Game 3</a>
+    </div>
+  </div>
+
+  <audio id="phase-sound" src="phase.mp3" preload="auto"></audio>
+
+  <script>
+    const sunny = document.getElementById("sunny");
+    const moveSound = document.getElementById("sunny-move-sound");
+
+    function moveSunnyTo(targetId) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        sunny.style.left = rect.left + rect.width/2 - sunny.width/2 + "px";
+        sunny.style.top = rect.top - sunny.height - 10 + "px";
+        moveSound.play();
+      }
+    }
+
+    window.onload = () => {
+      moveSunnyTo("phase1"); // يبدأ من Phase 1
+    };
+  </script>
+
+  <script src="main.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

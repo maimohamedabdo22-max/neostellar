@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> يا رب اخر تعديل </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: #fff;
+      color: #000;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 1000px;
+      min-height: 100px;
+      padding: 30px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      animation: fade 1s;
+      background-size: cover;
+      margin: 20px auto;
+      background-position: center;
+      color: white;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .slide .text,
+    .slide img,
+    .slide video {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide img, .slide video {
+      max-width: 40%;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .slide .text {
+      max-width: 45%;
+      line-height: 1.8;
+      font-size: 1.2rem;
+    }
+
+    .character-wrapper {
+      position: fixed;
+      bottom: 40px;
+      left: 50px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .character {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s linear;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .slide .sound-btn {
+      position: absolute; 
+      bottom: 20px;       
+      right: 20px;        
+      z-index: 3;        
+      margin: 0;         
+      padding: 8px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #4d5c77;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .sound-btn:hover {
+      background: #222;
+    }
+
+    .start-btn {
+      margin: 30px auto;
+      padding: 15px 25px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      background: #3254cd;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+      position: relative;
+    }
+    .start-btn:hover {
+      background: #4b6383;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Slide 1 -->
+    <div class="slide" style="background-image: url('earth.jpg');">
+      <div class="text">
+        <h2>Home</h2>
+        <ul>
+          <li>My home the sun is very powerful especially when she has messy hair.</li>
+          <li>The hair is the magnetic flids with alot of energy.</li>
+          <li>The snap and the  release of the solar storms.</li>
+          <li>The 11 year solar cycle  varying from minima to maxima.</li>
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+       <video controls>
+        <source src="WhatsApp Video 2025-10-03 at 20.36.07.mp4" type="video/mp4">
+        متصفحك لا يدعم الفيديو.
+      </video>
+      <!--button class="sound-btn" onclick="toggleSound(0, this)">🔊 Play Sound </button>
+      <audio id="slideSound0" src="AUD-20251003-WA0050 (1).opus"></audio-->
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" style="background-image: url('stars.jpg');">
+      <img src="WhatsApp Image 2025-10-03 at 21.25.06.jpeg" alt="أشجار">
+      <div style="width: 100px;"></div>
+      <div class="text">
+        <h2>Sunny the Solar Flare</h2>
+        <ul>
+          <li>The solar storm release all of us , the four siblings .</li>
+          <li>Sunny the solar flare is basically the  light.</li>
+          <li>Cammy the coronal mass ejection CME is the plasma bubble.</li>
+          <li>Partie the electrically charged solar particle.</li>
+          <li>And finally Wendy the solar wind is the steady continuous flow of solar material.</li>
+        </ul>
+      </div>
+      <button class="sound-btn" onclick="toggleSound(3, this)">🔊 Play Sound</button>
+      <audio id="slideSound3" src="AUD-20251003-WA0053 4"></audio>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" style="background-image: url('R.jfif');">
+      <video controls>
+        <source src="WhatsApp Video 2025-10-03 at 21.01.47.mp4" type="video/mp4">
+        متصفحك لا يدعم الفيديو.
+      </video>
+      <div style="width: 100px;"></div>
+      <div class="text">
+        <h2>Cammy the Coronal Mass Ejection (CME)</h2>
+        <ul>
+          <li>Sunny has all the Electromagnetic Spectrum.</li>
+          <li>He is very fast, the fastest among his siblings.</li>
+          <li>He can reach Earth in only 8 minutes.</li>
+          <li>He has alot of types (A,B,C,M,X).</li>
+          <li>X is ten times stronger than M, and M is ten times stronger than C, and so on.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 4-->
+    <div class="slide" style="background-image: url('شمس و قمر.jpg');">
+      <div class="text">
+        <h2>Partie the Solar Particle</h2>
+        <ul>
+          <li>Cammy is the coronal mass ejection.</li>
+          <li>He is a giant bubble filled with electrically charged gas called plasma.</li>
+          <li>He is not very fast, it takes him couple of days to reach Earth, but if he speeds up it could be just a few hours.</li>
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+       <video controls>
+        <source src="WhatsApp Video 2025-10-03 at 17.57.22.mp4" type="video/mp4">
+        متصفحك لا يدعم الفيديو.
+      </video>
+      <button class="sound-btn" onclick="toggleSound(2, this)">🔊 Play Sound</button>
+      <audio id="slideSound2" src="AUD-20251003-WA0052 3"></audio>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" style="background-image: url('فضاء.png');">
+      <div class="text">
+        <h2>Wendy the Solar Wind</h2>
+        <ul>
+          <li>Partie and his little friends get accelerated by the solar storms.</li>
+          <li>They are fast but not as fast as sunny, they take about 20 to 30 minutes to reach Earth.</li>
+          <li>The video is showing the solar particles just like snow.</li>
+          <li>Wendy the solar wind is the steady , continuous flow of solar material, and she is pretty slow.</li>
+        </ul>
+      </div>
+      <div style="width: 100px;"></div>
+      <video controls>
+        <source src="WhatsApp Video 2025-10-03 at 19.45.51.mp4" type="video/mp4">
+        متصفحك لا يدعم الفيديو.
+      </video>
+      <button class="sound-btn" onclick="toggleSound(4, this)">🔊 Play sound</button>
+      <audio id="slideSound4" src="AUD-20251003-WA0054 5"></audio>
+    </div>
+
+    <div style="display: flex; gap: 500px; justify-content: center; margin: 30px 0;">
+      <button class="start-btn" onclick="window.location.href='index.html'">
+        ⬅ Back to Phase
+      </button>
+      <button class="start-btn" onclick="window.location.href='game.html'">
+        Start game
+      </button>
+    </div>
+
+    <!-- شخصية -->
+    <div class="character-wrapper">
+      <img src="sony.png" class="character" id="character">
+    </div>
+
+  </div>
+
+  <script>
+    // حركة الشخصية مع السكرول
+    const character = document.getElementById('character');
+    window.addEventListener('scroll', () => {
+      let scrollPos = window.scrollY;
+      let moveX = (scrollPos % window.innerWidth) / 5;
+      let scale = 1 + (scrollPos % 800) / 2000;
+      character.style.transform = `translateX(${moveX}px) scale(${scale})`;
+    });
+
+    // الأصوات لكل سلايد
+    let slideSounds = [
+      document.getElementById('slideSound0'),
+      document.getElementById('slideSound1'),
+      document.getElementById('slideSound2'),
+      document.getElementById('slideSound3'),
+      document.getElementById('slideSound4')
+    ];
+
+    let playingState = [false, false, false, false, false];
+
+    function toggleSound(index, btn) {
+      // إيقاف أي صوت آخر
+      slideSounds.forEach((sound, i) => {
+        if(i !== index && playingState[i]){
+          sound.pause();
+          sound.currentTime = 0;
+          document.querySelectorAll('.sound-btn')[i].textContent = "🔊 Play Sound";
+          playingState[i] = false;
+        }
+      });
+
+      // تشغيل/إيقاف الصوت الحالي
+      if(playingState[index]){
+        slideSounds[index].pause();
+        slideSounds[index].currentTime = 0;
+        btn.textContent = "🔊 Play Sound";
+        playingState[index] = false;
+      } else {
+        slideSounds[index].play();
+        btn.textContent = "🔇 Mute";
+        playingState[index] = true;
+      }
+
+      // إيقاف كل الفيديوهات عند تشغيل صوت
+      stopAllVideos();
+    }
+
+    // كل الفيديوهات
+    let slideVideos = document.querySelectorAll('.slide video');
+
+    function stopAllVideos() {
+      slideVideos.forEach(video => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+
+    // عند الضغط على أي فيديو يتم إيقاف باقي الفيديوهات
+    slideVideos.forEach(video => {
+      video.addEventListener('play', () => {
+        slideVideos.forEach(v => {
+          if(v !== video){
+            v.pause();
+            v.currentTime = 0;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

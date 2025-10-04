@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Space Weather Quiz</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Verdana", sans-serif;
+    background: radial-gradient(circle at top, #0b0c1a, #000010);
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  
+  .nebula {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+   background: url("hubble-m.png") no-repeat center center;
+
+    background-size: cover;
+    filter: brightness(0.5);
+    z-index: -2;
+  }
+
+  .container {
+    background: rgba(10,10,30,0.8);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #00ffff;
+    max-width: 900px;
+  }
+
+  .question {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+  }
+
+  .choices button {
+    display: block;
+    margin: 12px auto;
+    padding: 14px 25px;
+    font-size: 1.15rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #1e90ff, #32cd32);
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00ffff;
+  }
+
+  .choices button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #ff69b4, #ffcc00);
+  }
+
+  .feedback {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    min-height: 1.5em;
+  }
+
+  /* شخصية فضائية متحركة */
+  .character {
+    position: absolute;
+    width:300px;
+    bottom: 80px;
+    left: 50px;
+    animation: floaty 4s ease-in-out infinite;
+    z-index: 5;
+  }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+  }
+
+  /* بالون كلام */
+  .speech {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    color: #0ff;
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: 2px solid #0ff;
+    font-weight: bold;
+    display: none;
+    z-index: 6;
+    white-space: nowrap;
+  }
+
+  .speech::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 20px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: rgba(0,255,255,0.1) transparent transparent transparent;
+  }
+
+  /* زر نهاية اللعبة */
+  .end-btn {
+    margin-top: 20px;
+    padding: 14px 25px;
+    font-size: 1.2rem;
+    border-radius: 15px;
+    border: none;
+    background: #ff4500;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .end-btn:hover {
+    transform: scale(1.05);
+    background: #ff6347;
+  }
+</style>
+</head>
+<body>
+<div class="nebula"></div>
+<div class="container">
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</div>
+
+<img src="sonioo.png" class="character" id="character">
+<div class="speech" id="speech">🌟 Well done!</div>
+
+<script>
+const questions = [
+  { q:"What is Space Weather?", choices:["The usual weather we see on Earth","Conditions in space driven by the Sun affecting Earth and the solar system","Only solar flares","Only auroras"], answer:1 },
+  { q:"What is Sunny’s main effect when he reaches the Ionosphere?", choices:["He creates auroras","He ionizes it suddenly, causing immediate HF radio blackouts","He slows satellites","He heats the lower atmosphere"], answer:1 },
+  { q:"Who is Partie and what is his main role?", choices:["Continuous solar wind causing auroras","Solar Energetic Particles (SEPs) that attack satellites and endanger astronauts","Coronal Mass Ejection causing geomagnetic storms","A harmless light show"], answer:1 },
+  { q:"How does Wendy, the Solar Wind, affect satellites?", choices:["By causing sudden blackouts","By gradually heating the upper atmosphere and increasing satellite drag","By destroying electrical transformers","By striking the Ionosphere first"], answer:1 },
+  { q:"What is Cammie’s main threat to Earth?", choices:["Shortening satellite lifespans","Causing geomagnetically induced currents that can collapse power grids","Creating auroras","Silencing HF radio for a few minutes"], answer:1 },
+  { q:"What type of radiation dose Sunny release when he bursts from sun?", choices:["only visible light","x_rays and gamma rays","infrared only","microwaves"], answer:1 },
+  { q:"What happens when Partie “fires radiation bullets” at satellites?", choices:["Satellites orbit faster","Single Event Upsets (SEUs), software corruption, and damage to sensitive electronics","Satellites become invisible","Satellites create auroras"], answer:1 },
+  { q:"How does Cammie interact with Earth’s magnetic field?", choices:["He strengthens it","He compresses it and injects massive energy into power grids","He makes auroras appear","He accelerates solar wind"], answer:1 },
+  { q:"What is the sequence of a Space Weather storm according to Sunny?", choices:["Wendy → partie → Cammie → Sunny","Sunny → partie → Cammie → Wendy","partie → Cammie → Sunny → Wendy","Cammie → Sunny → partie → Wendy"], answer:1 },
+  { q:"Why is Space Weather considered a technological challenge for modern civilization?", choices:["It only creates beautiful auroras","Because energy from the Sun can disrupt satellites, communications, and power grids","It affects only astronauts","It makes the Sun hotter"], answer:1 }
+];
+
+let current = 0;
+const speech = document.getElementById("speech");
+const character = document.getElementById("character");
+const cheers = [
+  "🚀 Excellent!",
+  "🌟 Great job!",
+  "✨ Stellar answer!",
+  "🪐 You're a star!",
+  "🌌 Fantastic!",
+  "💫 Out of this world!",
+  "🌠 Brilliant work!",
+  "🌍 Planet hero!",
+  "🔥 Amazing!",
+  "🚀 Mission complete!"
+];
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").textContent = q.q;
+  const choicesDiv = document.getElementById("choices");
+  choicesDiv.innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+
+  q.choices.forEach((choice,i)=>{
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = ()=> checkAnswer(i);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(i){
+  const q = questions[current];
+  const feedback = document.getElementById("feedback");
+  if(i === q.answer){
+    feedback.textContent = "✅ Correct answer! Well done, space explorer! 🚀✨";
+    showSpeech();
+  }else{
+    feedback.textContent = "❌ Wrong answer! The correct answer is: " + q.choices[q.answer];
+  }
+
+  setTimeout(()=>{
+    current++;
+    if(current<questions.length){
+      loadQuestion();
+      moveCharacter();
+    }else{
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = `
+        <h2>🎉 The game has ended! Great journey, space explorer! ✨</h2>
+        <button class="end-btn" id="goToPhases">Go to Phases</button>
+      `;
+      document.getElementById("goToPhases").onclick = ()=> window.location.href="index.html";
+    }
+  }, 2000);
+}
+
+function showSpeech(){
+  speech.textContent = cheers[Math.floor(Math.random()*cheers.length)];
+  speech.style.display = "block";
+  const rect = character.getBoundingClientRect();
+  speech.style.left = (rect.left + 40) + "px";
+  speech.style.top = (rect.top - 50) + "px";
+  setTimeout(()=>{speech.style.display="none";},2000);
+}
+
+function moveCharacter(){
+  const x = Math.random()*(window.innerWidth-140);
+  const y = Math.random()*(window.innerHeight-250)+50;
+  character.style.left = x+"px";
+  character.style.top = y+"px";
+  speech.style.left = (x+40)+"px";
+  speech.style.top = (y-50)+"px";
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

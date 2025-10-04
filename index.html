@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSteller</title>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .phases {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 50px;
+    }
+    .circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #222;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .circle:hover {
+      background: #444;
+    }
+    .sunny {
+      position: absolute;
+      top: 150px;
+      left: 50px;
+      width: 120px;
+      transition: all 1s ease;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="site-name">CosmoKids</span>
+    </div>
+    <div class="nav-right">
+      <span class="tagline">Learn and play with us</span>
+    </div>
+  </nav>
+
+  <img src="earth.png" alt="Earth" class="earth">
+  <img src="sony.png" alt="Sunny" class="sunny" id="sunny">
+  <audio id="sunny-voice" src="sunny.opus" preload="auto"></audio>
+  <audio id="sunny-move-sound" src="move.wav" preload="auto"></audio>
+  <button id="talkBtn">Click on me</button>
+
+  <div class="phases">
+    <a href="مراجعه.html" class="circle" id="phase1">Phase 1</a>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-head">➤</div></div>
+    <a href="game.html" class="circle" id="game1">Game 1</a>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-head">➤</div></div>
+    <a href="slides.html" class="circle" id="phase2">Phase 2</a>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-head">➤</div></div>
+    <a href="game 2.html" class="circle" id="game2">Game 2</a>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-head">➤</div></div>
+    <a href="333333.html" class="circle" id="phase3">Phase 3</a>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-line"></div><div class="arrow-head">➤</div></div>
+    <a href="game 3.html" class="circle" id="game3">Game 3</a>
+  </div>
+  <audio id="phase-sound" src="phase.mp3" preload="auto"></audio>
+
+  <script>
+    // تحديد شخصية Sunny
+    const sunny = document.getElementById("sunny");
+    const moveSound = document.getElementById("sunny-move-sound");
+
+    // وظيفة لتحريك Sunny فوق الدائرة
+    function moveSunnyTo(targetId) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        sunny.style.left = rect.left + rect.width/2 - sunny.width/2 + "px";
+        sunny.style.top = rect.top - sunny.height - 10 + "px";
+        moveSound.play();
+      }
+    }
+
+    // مثال: تخلي Sunny تبدأ عند Phase 1
+    window.onload = () => {
+      moveSunnyTo("phase1");
+    };
+
+    // لو عاوز تغير المرحلة manually
+    // moveSunnyTo("game2");   ← هتقف عند Game 2
+  </script>
+
+  <script src="main.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
